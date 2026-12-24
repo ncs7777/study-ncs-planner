@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: plan-service
+  namespace: study-ncs
+spec:
+  selector: { app: plan-service }
+  ports:
+    - port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plan-service
+  namespace: study-ncs
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: plan-service }
+ 
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels: { app: plan-service }
+      annotations:
+        
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+    spec:
+      
+      initContainers:
+        - name: wait-for-deps
+          image: study-ncs/plan-service:local
+          imagePullPolicy: Never
+          command:
+            - python
+            - -c
+            - |
+                import socket, sys, time
+                for target in sys.argv[1:]:
+                    host, port = target.split(":")
+                    while True:
+                        try:
+                            socket.create_connection((host, int(port)), timeout=2).close()
+                            print(target, "готовий", flush=True)
+                            break
+                        except OSError:
+                            print("чекаю", target, flush=True)
+                            time.sleep(2)
+          args: ["postgres:5432", "rabbitmq:5672"]
+      containers:
+        - name: plan-service
+         
+          image: study-ncs/plan-service:local
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef: { name: planner-secrets }   
+          
+          env:
+            - name: DATABASE_URL
+              value: postgresql://plan_user:$(PLAN_DB_PASSWORD)@postgres:5432/$(POSTGRES_DB)
+            - name: RABBITMQ_URL
+              value: amqp://$(RABBITMQ_USER):$(RABBITMQ_PASSWORD)@rabbitmq:5672/
+            - name: TZ
+              value: Europe/Kyiv
+          ports:
+            - containerPort: 8000
+          
+          readinessProbe:
+            httpGet: { path: /metrics, port: 8000 }
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          
+          livenessProbe:
+            httpGet: { path: /metrics, port: 8000 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 3
+          
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }

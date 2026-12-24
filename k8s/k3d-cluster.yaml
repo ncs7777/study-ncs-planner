@@ -1,0 +1,15 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: study-ncs
+servers: 1
+agents: 0
+ports:
+  - port: 8080:80
+    nodeFilters: [loadbalancer]
+  - port: 127.0.0.1:3000:30300
+    nodeFilters: [server:0]
+  - port: 127.0.0.1:9090:30090
+    nodeFilters: [server:0]
+  - port: 127.0.0.1:15672:31672
+    nodeFilters: [server:0]

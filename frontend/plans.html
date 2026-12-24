@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плани · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-private>
+<main>
+  <h1>Мої плани</h1>
+  <section class="card"><div id="progress"></div></section>
+  <section class="card">
+    <h2>Новий план</h2>
+    <form id="plan-form" class="inline">
+      <input name="title" placeholder="Назва, напр. «Сесія зима 2026»" aria-label="Назва плану" required maxlength="150">
+      <input name="description" placeholder="Опис (необов'язково)" aria-label="Опис плану" maxlength="500">
+      <button type="submit">Створити</button>
+    </form>
+    <p id="message" class="message" role="status"></p>
+  </section>
+  <div id="list" class="cards"></div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/plan-card.js"></script>
+<script src="js/plans.js"></script>
+</body>
+</html>

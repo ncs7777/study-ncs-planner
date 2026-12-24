@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Профіль · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-private>
+<main class="narrow">
+  <h1>Профіль</h1>
+  <section class="card">
+    <p class="small">Email: <b id="email"></b> · зареєстровано <span id="created"></span></p>
+    <form id="profile-form">
+      <label>Ім'я <input name="name" required maxlength="100"></label>
+      <label>Про себе <textarea name="about" rows="3" maxlength="300" placeholder="Група, спеціальність, цілі на семестр"></textarea></label>
+      <button type="submit">Зберегти</button>
+    </form>
+    <p id="profile-message" class="message" role="status"></p>
+  </section>
+  <section class="card">
+    <h2>Змінити пароль</h2>
+    <form id="password-form">
+      <label>Поточний пароль <input type="password" name="current_password" required autocomplete="current-password"></label>
+      <label>Новий пароль (мінімум 6 символів) <input type="password" name="new_password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
+      <label>Новий пароль ще раз <input type="password" name="repeat" required autocomplete="new-password"></label>
+      <button type="submit">Змінити пароль</button>
+    </form>
+    <p id="password-message" class="message" role="status"></p>
+  </section>
+  <section class="card">
+    <h2>Видалити акаунт</h2>
+    <p class="small">Разом з акаунтом зникнуть ваші плани, доступи, повідомлення й коментарі.</p>
+    <form id="delete-form" class="inline">
+      <input type="password" name="password" placeholder="Пароль для підтвердження" aria-label="Пароль для підтвердження" required autocomplete="current-password">
+      <button type="submit" class="danger">Видалити акаунт</button>
+    </form>
+    <p id="delete-message" class="message" role="status"></p>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

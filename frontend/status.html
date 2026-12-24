@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стан сервісів · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>Стан системи</h1>
+  <section class="card">
+    <p class="small">Запити йдуть через Nginx (API Gateway). Справа видно, яка копія сервісу (pod) відповіла: оновіть сторінку кілька разів, у Kubernetes вона змінюється.</p>
+    <div id="list"></div>
+  </section>
+  <section class="card">
+    <h2>Моніторинг (тільки на цьому комп'ютері)</h2>
+    <p class="small">
+      <a href="http://localhost:3000" target="_blank">Grafana</a> — графіки запитів, помилок і черги ·
+      <a href="http://localhost:9090/targets" target="_blank">Prometheus</a> — чи бачить він сервіси ·
+      <a href="http://localhost:15672" target="_blank">RabbitMQ</a> — черги повідомлень
+    </p>
+  </section>
+</main>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+const services = ["auth", "plans", "social"];
+const list = document.getElementById("list");
+services.forEach(async (name) => {
+  const row = document.createElement("div");
+  row.className = "row";
+  list.appendChild(row);
+  try {
+    const res = await fetch(`/api/${name}/health`);
+    const data = await res.json();
+    if (!res.ok) {
+      row.innerHTML = `<b>${name}</b><span class="down">не відповідає (${res.status})</span>`;
+      return;
+    }
+    const checks = Object.entries(data).filter(([k]) => k !== "service" && k !== "pod");
+    const parts = checks.map(([k, v]) => `${k}: ${v}`);
+    const allOk = checks.every(([, v]) => v === "ok");
+    const pod = data.pod ? ` <span class="small">· ${data.pod}</span>` : "";
+    row.innerHTML = `<b>${data.service}</b><span class="${allOk ? "ok" : "down"}">${parts.join(", ")}${pod}</span>`;
+  } catch (e) {
+    row.innerHTML = `<b>${name}</b><span class="down">не відповідає</span>`;
+  }
+});
+</script>
+</body>
+</html>

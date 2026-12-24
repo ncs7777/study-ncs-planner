@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розклад · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-private>
+<main class="wide-page">
+  <div class="page-head">
+    <h1>Розклад</h1>
+    <span id="period"></span>
+    <span class="buttons">
+      <button id="prev" class="secondary small-btn">← Попередній</button>
+      <button id="today" class="secondary small-btn">Цей тиждень</button>
+      <button id="next" class="secondary small-btn">Наступний →</button>
+    </span>
+    <label class="check"><input type="checkbox" id="shared"> Показати плани, відкриті мені</label>
+  </div>
+  <p id="message" class="message" role="status"></p>
+  <div id="week" class="week"></div>
+
+  <section class="card settings-card">
+    <h2>Тривалість занять</h2>
+    <p class="small">Підставляється, коли ви додаєте заняття без тривалості. Перерва враховується, коли система шукає накладки в розкладі.</p>
+    <form id="settings-form">
+      <table>
+        <thead><tr><th>Тип заняття</th><th>Тривалість, хв</th><th>Перерва, хв</th></tr></thead>
+        <tbody id="settings"></tbody>
+      </table>
+      <button type="submit">Зберегти</button>
+    </form>
+    <p id="settings-message" class="message" role="status"></p>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-private>
+<main>
+  <div class="page-head">
+    <h1 id="title">Завантаження…</h1>
+    <span id="role" class="role"></span>
+    <span id="owner" class="small"></span>
+    <span id="owner-buttons" class="hidden">
+      <button id="rename" class="secondary small-btn">Змінити назву</button>
+      <button id="delete-plan" class="secondary small-btn">Видалити план</button>
+    </span>
+  </div>
+  <p id="description"></p>
+  <form id="plan-form" class="inline hidden">
+    <input name="title" aria-label="Назва плану" required maxlength="150">
+    <input name="description" aria-label="Опис плану" placeholder="Опис" maxlength="500">
+    <button type="submit">Зберегти</button>
+  </form>
+  <p id="plan-message" class="message" role="status"></p>
+
+  <div id="content" class="columns hidden">
+    <div>
+    
+      <section class="card">
+        <div id="progress"></div>
+        <div id="tasks"></div>
+        <p id="task-message" class="message" role="status"></p>
+        <form id="task-form" class="grid-form">
+          <h2 id="form-title">Додати до плану</h2>
+          <label class="wide">Назва <input name="title" required maxlength="200" placeholder="напр. «Лекція: Docker»"></label>
+          <label>Тип <select name="kind"></select></label>
+          <label>Дата й час <input type="datetime-local" name="starts_at" required></label>
+          <label id="duration-label">Тривалість, хв <input type="number" name="duration_min" min="5" max="480"></label>
+          <label class="wide">Нотатки <input name="notes" maxlength="500" placeholder="Аудиторія, посилання, що повторити"></label>
+          <div class="wide buttons">
+            <button id="save" type="submit">Додати</button>
+            <button id="cancel" type="button" class="secondary hidden">Скасувати</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div>
+      
+      <section id="access-section" class="card hidden">
+        <h2>Хто має доступ</h2>
+        <div id="people"></div>
+        <form id="access-form" class="inline">
+          <input type="email" name="email" placeholder="Email користувача" aria-label="Email користувача" required>
+          <select name="level" aria-label="Роль"></select>
+          <button type="submit">Надати</button>
+        </form>
+        <p id="access-message" class="message" role="status"></p>
+        <p class="small">Спостерігач лише дивиться, коментатор ще пише в обговоренні, редактор ще змінює записи плану.</p>
+      </section>
+
+      <section class="card">
+        <div class="plan-head"><h2>Обговорення</h2><span id="live" class="live">з'єднання…</span></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <p id="no-messages" class="small">Повідомлень ще немає.</p>
+        <form id="message-form">
+          <textarea name="text" rows="2" maxlength="500" required placeholder="Напишіть повідомлення" aria-label="Повідомлення"></textarea>
+          <button type="submit">Надіслати</button>
+        </form>
+        <p id="read-only" class="small hidden">Ви спостерігач: можна читати, але не писати.</p>
+        <p id="chat-message" class="message" role="status"></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/live.js"></script>
+<script src="js/plan.js"></script>
+</body>
+</html>

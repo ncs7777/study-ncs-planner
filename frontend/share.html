@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогрес · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="narrow">
+  
+  <section class="card">
+    <h1 id="title">Завантаження…</h1>
+    <p id="error" class="message error"></p>
+    <div id="progress" class="hidden">
+      <div class="bar big"><div id="total-bar"></div></div>
+      <p id="total-text"></p>
+      <p id="deadline-text" class="small"></p>
+      <div id="by-plan"></div>
+    </div>
+  </section>
+
+  <section id="achievements-section" class="card hidden">
+    <h2>Досягнення</h2>
+    <div id="achievements"></div>
+  </section>
+
+  <section id="comments-section" class="card hidden">
+    <h2>Коментарі</h2>
+    <div id="comments"></div>
+
+    <form id="comment-form" class="hidden">
+      <textarea name="text" rows="3" maxlength="500" required placeholder="Напишіть щось підбадьорливе, напр. «Молодець, тримайся!»"></textarea>
+      <button type="submit">Надіслати</button>
+    </form>
+    <p id="login-hint" class="small hidden">
+      <a id="login-link" href="index.html">Увійдіть або зареєструйтесь</a>, щоб залишити коментар.
+    </p>
+    <p id="comment-message" class="message"></p>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/share.js"></script>
+</body>
+</html>

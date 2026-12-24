@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спільний доступ · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-private>
+<main>
+  <h1>Спільний доступ</h1>
+  <h2>Плани, відкриті мені</h2>
+  <p id="shared-message" class="message" role="status"></p>
+  <div id="shared" class="cards"></div>
+
+  <section class="card">
+    <h2>Посилання на мій прогрес</h2>
+    <p class="small">Для тих, хто не хоче реєструватися, наприклад для батьків. За посиланням видно загальний прогрес, прогрес кожного плану без списку записів і досягнення. Коментувати можуть лише зареєстровані.</p>
+    <button id="create-link">Створити посилання</button>
+    <p id="links-message" class="message" role="status"></p>
+    <div id="links"></div>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/plan-card.js"></script>
+<script src="js/shared.js"></script>
+</body>
+</html>

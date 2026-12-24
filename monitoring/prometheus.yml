@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: auth-service
+    static_configs:
+      - targets: ["auth-service:8000"]
+
+  - job_name: plan-service
+    static_configs:
+      - targets: ["plan-service:8000"]
+
+  - job_name: social-service
+    static_configs:
+      - targets: ["social-service:8000"]
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]

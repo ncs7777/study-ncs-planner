@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вхід · Study Necessary Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="narrow">
+  <section class="card">
+    <h1>Плануйте сесію і діліться прогресом</h1>
+    <p class="small">Розклад занять, дедлайни та іспити в одному місці. Батьки, друзі й одногрупники бачать лише те, що ви їм відкрили.</p>
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Вхід</button>
+      <button id="tab-register" class="tab">Реєстрація</button>
+    </div>
+    <form id="login-form">
+      <label>Email <input type="email" name="email" required autocomplete="username"></label>
+      <label>Пароль <input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit">Увійти</button>
+    </form>
+    <form id="register-form" class="hidden">
+      <label>Ім'я <input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email <input type="email" name="email" required autocomplete="username"></label>
+      <label>Пароль (мінімум 6 символів) <input type="password" name="password" required minlength="6" maxlength="72" autocomplete="new-password"></label>
+      <button type="submit">Зареєструватися</button>
+    </form>
+    <p id="message" class="message" role="status"></p>
+  </section>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
